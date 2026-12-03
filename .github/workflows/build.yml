@@ -19,6 +19,9 @@ jobs:
             cmake_extra: ""
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
+    defaults:
+      run:
+        working-directory: hitze
     steps:
       - uses: actions/checkout@v4
 
@@ -37,4 +40,18 @@ jobs:
           mkdir -p out
           cp -R build/Hitze_artefacts/Release/VST3/Hitze.vst3 out/
           cp -R build/Hitze_artefacts/Release/AU/Hitze.component out/
-          cp -R build/Hitze_artefacts/Release/Standalone/Hi
+          cp -R build/Hitze_artefacts/Release/Standalone/Hitze.app out/
+          codesign --force --deep -s - out/Hitze.vst3 out/Hitze.component out/Hitze.app
+
+      - name: Einsammeln (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p out
+          cp -R build/Hitze_artefacts/Release/VST3/Hitze.vst3 out/
+          cp build/Hitze_artefacts/Release/Standalone/Hitze.exe out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hitze-${{ matrix.name }}
+          path: hitze/out
