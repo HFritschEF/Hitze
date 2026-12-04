@@ -13,7 +13,7 @@ jobs:
         include:
           - name: macOS
             os: macos-latest
-            cmake_extra: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+            cmake_extra: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
           - name: Windows
             os: windows-latest
             cmake_extra: ""
@@ -37,11 +37,15 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          mkdir -p out
-          cp -R build/Hitze_artefacts/Release/VST3/Hitze.vst3 out/
-          cp -R build/Hitze_artefacts/Release/AU/Hitze.component out/
-          cp -R build/Hitze_artefacts/Release/Standalone/Hitze.app out/
-          codesign --force --deep -s - out/Hitze.vst3 out/Hitze.component out/Hitze.app
+          mkdir -p out pack
+          cp -R build/Hitze_artefacts/Release/VST3/Hitze.vst3 pack/
+          cp -R build/Hitze_artefacts/Release/AU/Hitze.component pack/
+          cp -R build/Hitze_artefacts/Release/Standalone/Hitze.app pack/
+          codesign --force --deep -s - pack/Hitze.vst3 pack/Hitze.component pack/Hitze.app
+          vtool -show-build pack/Hitze.vst3/Contents/MacOS/Hitze | grep minos
+          cd pack && ditto -c -k --keepParent Hitze.vst3 ../out/Hitze-VST3.zip \
+            && ditto -c -k --keepParent Hitze.component ../out/Hitze-AU.zip \
+            && ditto -c -k --keepParent Hitze.app ../out/Hitze-App.zip
 
       - name: Einsammeln (Windows)
         if: runner.os == 'Windows'
@@ -53,5 +57,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Hitze-${{ matrix.name }}
+          name: Hitze-macOS-${{ github.run_number }}
           path: hitze/out
