@@ -1,6 +1,7 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "HeatDSP.h"
+#include "Presets.h"
 
 namespace ids {
     static const juce::String bypass { "bypass" }, circuit { "circuit" }, drive { "drive" }, mix { "mix" }, volume { "volume" },
@@ -30,7 +31,7 @@ public:
     bool isMidiEffect() const override { return false; }
     double getTailLengthSeconds() const override { return 0.05; }
 
-    int getNumPrograms() override { return 10; }
+    int getNumPrograms() override { return hitze::kNumPresets; }
     int getCurrentProgram() override { return currentProgram; }
     void setCurrentProgram(int index) override;
     const juce::String getProgramName(int index) override;

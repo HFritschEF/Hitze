@@ -139,7 +139,7 @@ void HitzeProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBu
 }
 
 void HitzeProcessor::setCurrentProgram(int index) {
-    if (index < 0 || index >= 10) return;
+    if (index < 0 || index >= hitze::kNumPresets) return;
     currentProgram = index;
     const auto q = hitze::presetParams(index);
     auto set = [this](const juce::String& id, float v) {
@@ -154,8 +154,9 @@ void HitzeProcessor::setCurrentProgram(int index) {
 }
 
 const juce::String HitzeProcessor::getProgramName(int index) {
-    static const char* names[10] = { "Sanfter Glanz", "Bandw\xc3\xa4rme", "R\xc3\xb6hrenglanz", "Mid-Drive-Kante", "Crunch-Bus", "Zerrbrett", "Fuzz-Gitter", "High-Gain-Wand", "Atmendes Filter", "Wandernder Bandpass" };
-    return (index >= 0 && index < 10) ? juce::String::fromUTF8(names[index]) : juce::String();
+    if (index < 0 || index >= hitze::kNumPresets) return {};
+    const auto& d = hitze::kPresets[index];
+    return juce::String::fromUTF8(hitze::kPresetCategories[d.cat]) + ": " + juce::String::fromUTF8(d.name);
 }
 
 void HitzeProcessor::getStateInformation(juce::MemoryBlock& destData) {

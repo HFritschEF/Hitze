@@ -199,7 +199,13 @@ HitzeEditor::HitzeEditor(HitzeProcessor& p) : AudioProcessorEditor(&p), proc(p) 
     compAtt = std::make_unique<AudioProcessorValueTreeState::ButtonAttachment>(proc.apvts, ids::levelComp, compButton);
     addAndMakeVisible(compButton);
 
-    for (int i = 0; i < proc.getNumPrograms(); ++i) presetBox.addItem(proc.getProgramName(i), i + 1);
+    // Presets nach Kategorien in Untermenüs
+    for (int c = 0; c < hitze::kNumPresetCategories; ++c) {
+        PopupMenu sub;
+        for (int i = 0; i < hitze::kNumPresets; ++i)
+            if (hitze::kPresets[i].cat == c) sub.addItem(i + 1, String::fromUTF8(hitze::kPresets[i].name));
+        presetBox.getRootMenu()->addSubMenu(String::fromUTF8(hitze::kPresetCategories[c]), sub);
+    }
     presetBox.setSelectedId(proc.getCurrentProgram() + 1, dontSendNotification);
     presetBox.onChange = [this] { const int id = presetBox.getSelectedId(); if (id > 0) proc.setCurrentProgram(id - 1); };
     presetBox.setTextWhenNothingSelected("Preset");

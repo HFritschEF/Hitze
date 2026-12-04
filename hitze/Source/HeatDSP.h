@@ -371,25 +371,4 @@ private:
     }
 };
 
-// Die 10 Werks-Presets (gleich wie in der Browser-Version); nicht genannte Werte = Grundeinstellung
-struct Preset { const char* name; Params p; };
-inline Params presetParams(int i) {
-    Params q;
-    switch (i) {
-        case 0: q.circ = CleanBoost; q.drive = .35; q.treb = 2.5; break;
-        case 1: q.circ = Tape; q.drive = .45; q.bass = 1.5; break;
-        case 2: q.circ = Tube; q.drive = .5; q.treb = 2; break;
-        case 3: q.circ = MidDrive; q.drive = .55; break;
-        case 4: q.circ = Crunch; q.drive = .5; q.mix = .7; break;
-        case 5: q.circ = Distortion; q.drive = .7; q.ftype = Lowpass2; q.cut = .72; q.res = .2; break;
-        case 6: q.circ = Fuzz; q.drive = .6; q.ftype = Lowpass2; q.cut = .65; break;
-        case 7: q.circ = HighGain; q.drive = .5; q.bass = -3; q.treb = 2; break;
-        case 8: q.circ = Tube; q.drive = .4; q.ftype = Lowpass2; q.cut = .5; q.res = .5; q.eCut = .6; q.eRel = .2; break;
-        case 9: q.circ = Crunch; q.drive = .45; q.ftype = Bandpass; q.cut = .55; q.res = .55; q.lRate = .25; q.lCut = .6; q.fpan = .4; break;
-        default: break;
-    }
-    return q;
-}
-static constexpr const char* kPresetNames[10] = { "Sanfter Glanz", "Bandwaerme", "Roehrenglanz", "Mid-Drive-Kante", "Crunch-Bus", "Zerrbrett", "Fuzz-Gitter", "High-Gain-Wand", "Atmendes Filter", "Wandernder Bandpass" };
-
 } // namespace hitze
